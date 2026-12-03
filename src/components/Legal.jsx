@@ -73,6 +73,12 @@ export function Privacy() {
       </p>
       <h2 className="pt-4 text-xl font-semibold text-ink">Cookies and tracking</h2>
       <p>This site sets no cookies and uses no analytics or third-party fonts or scripts.</p>
+      <h2 className="pt-4 text-xl font-semibold text-ink">Pipeline Builder</h2>
+      <p>
+        The Pipeline Builder at builder.biodatum.io is also hosted on GitHub Pages and runs in your browser. It saves your pipeline and
+        display settings in your browser’s local storage so that they are still there when you return. They are not sent to us. You can
+        delete them by clearing the site data in your browser.
+      </p>
       <h2 className="pt-4 text-xl font-semibold text-ink">Contact</h2>
       <p>
         If you email us, we process your message and address to answer your request (Art. 6(1)(b) and (f) GDPR) and delete it once the

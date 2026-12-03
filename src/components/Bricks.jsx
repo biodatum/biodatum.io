@@ -1,5 +1,5 @@
-import { ExternalLink, ToyBrick } from 'lucide-react'
-import { bricks } from '../content'
+import { ExternalLink, ToyBrick, Workflow } from 'lucide-react'
+import { bricks, builder } from '../content'
 import { BrickDna } from './icons'
 import { Section } from './Sections'
 import { bookingLink, bookingProps } from './mail'
@@ -14,7 +14,7 @@ export default function Bricks() {
             <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{bricks.title}</h1>
             <p className="mt-5 max-w-2xl text-lg text-white/75">{bricks.text}</p>
             <p className="mt-5 inline-block rounded-md border border-glow/40 px-3 py-1.5 text-sm text-glow">{bricks.status}</p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href={bricks.repoUrl}
                 target="_blank"
@@ -24,7 +24,12 @@ export default function Bricks() {
                 View on GitHub <ExternalLink size={16} aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
+              <a href={builder.url} className="inline-flex items-center gap-2 rounded-md border border-glow/40 px-5 py-3 font-semibold text-glow transition hover:border-white hover:text-white">
+                <Workflow size={18} aria-hidden="true" />
+                {builder.label}
+              </a>
             </div>
+            <p className="mt-3 max-w-2xl text-sm text-white/60">{builder.note}</p>
           </div>
           <BrickDna className="size-32 shrink-0 self-center text-glow sm:size-44 lg:size-56" strokeWidth={0.9} aria-hidden="true" />
         </div>

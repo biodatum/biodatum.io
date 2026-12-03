@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Menu, ToyBrick, X } from 'lucide-react'
-import { site } from '../content'
+import { Menu, ToyBrick, Workflow, X } from 'lucide-react'
+import { builder, site } from '../content'
 import { bookingLink, bookingProps } from './mail'
 
 // Absolute links, so the header also works on sub-pages such as /bricks/.
@@ -13,6 +13,7 @@ const links = [
   { name: 'Pricing', href: `${home}#pricing` },
   { name: 'FAQ', href: `${home}#faq` },
   { name: 'Bricks', href: `${home}bricks/`, Icon: ToyBrick },
+  { name: 'Builder', href: builder.url, Icon: Workflow },
 ]
 
 export default function Header() {

@@ -236,6 +236,13 @@ export const work = [
   },
 ]
 
+// Biodatum Pipeline Builder, a separate site (github.com/biodatum/biodatum-pipeline-builder).
+export const builder = {
+  url: 'https://builder.biodatum.io/',
+  label: 'Open the Pipeline Builder',
+  note: 'Compose a Nextflow pipeline from nf-core modules and some of these bricks in your browser. In active development.',
+}
+
 // Biodatum Bricks page (/bricks/). Keep the status and module list in step with github.com/biodatum/nf-modules.
 export const bricks = {
   name: 'Biodatum Bricks',
