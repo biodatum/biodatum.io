@@ -55,16 +55,23 @@ export default function Bricks() {
       >
         <ul className="divide-y divide-line border-y border-line">
           {bricks.modules.map((m) => (
-            <li key={m.name} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-6">
-              <span className="flex shrink-0 items-center gap-3 sm:w-72">
-                <ToyBrick size={20} className="shrink-0 text-accent" aria-hidden="true" />
-                <code className="break-all font-semibold">{m.name}</code>
-                {m.ours && (
-                  <span className="rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent">biodatum</span>
-                )}
-              </span>
-              <span className="grow text-muted">{m.text}</span>
-              <span className="shrink-0 text-sm text-accent">Tool licence: {m.licence}</span>
+            <li key={m.name}>
+              <a
+                href={`${bricks.repoUrl}/tree/${bricks.release}/modules/biodatum/${m.name}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-6"
+              >
+                <span className="flex shrink-0 items-center gap-3 sm:w-72">
+                  <ToyBrick size={20} className="shrink-0 text-accent" aria-hidden="true" />
+                  <code className="break-all font-semibold group-hover:text-accent group-hover:underline">{m.name}</code>
+                  {m.ours && (
+                    <span className="rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent">biodatum</span>
+                  )}
+                </span>
+                <span className="grow text-muted">{m.text}</span>
+                <span className="shrink-0 text-sm text-accent">Tool licence: {m.licence}</span>
+              </a>
             </li>
           ))}
         </ul>
