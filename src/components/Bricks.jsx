@@ -51,7 +51,7 @@ export default function Bricks() {
         tone="tint"
         eyebrow="Modules"
         title={`In release ${bricks.release}.`}
-        intro="Each wrapped tool keeps its own licence, shown next to the module."
+        intro="Each wrapped tool keeps its own licence, shown next to the module. The biodatum badge marks modules that run our own code."
       >
         <ul className="divide-y divide-line border-y border-line">
           {bricks.modules.map((m) => (
@@ -59,6 +59,9 @@ export default function Bricks() {
               <span className="flex shrink-0 items-center gap-3 sm:w-72">
                 <ToyBrick size={20} className="shrink-0 text-accent" aria-hidden="true" />
                 <code className="break-all font-semibold">{m.name}</code>
+                {m.ours && (
+                  <span className="rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent">biodatum</span>
+                )}
               </span>
               <span className="grow text-muted">{m.text}</span>
               <span className="shrink-0 text-sm text-accent">Tool licence: {m.licence}</span>
