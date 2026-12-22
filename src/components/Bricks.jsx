@@ -50,7 +50,7 @@ export default function Bricks() {
         id="modules"
         tone="tint"
         eyebrow="Modules"
-        title="In release v0.1.0."
+        title={`In release ${bricks.release}.`}
         intro="Each wrapped tool keeps its own licence, shown next to the module."
       >
         <ul className="divide-y divide-line border-y border-line">

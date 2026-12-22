@@ -249,6 +249,7 @@ export const bricks = {
   eyebrow: 'Open-source Nextflow modules',
   title: 'Biodatum Bricks',
   text: 'Nextflow DSL2 modules for genomics tools that nf-core/modules does not cover, and single-step scripts of our own. MIT licensed.',
+  release: 'v0.3.0',
   status: 'Release v0.3.0: thirteen modules, tested with conda/mamba.',
   repoUrl: 'https://github.com/biodatum/nf-modules',
   principles: [
