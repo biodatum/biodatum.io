@@ -248,14 +248,14 @@ export const bricks = {
   name: 'Biodatum Bricks',
   eyebrow: 'Open-source Nextflow modules',
   title: 'Biodatum Bricks',
-  text: 'Nextflow DSL2 modules for genomics tools that nf-core/modules does not cover. MIT licensed.',
-  status: 'Release v0.1.0: nine modules, tested with conda/mamba.',
+  text: 'Nextflow DSL2 modules for genomics tools that nf-core/modules does not cover, and single-step scripts of our own. MIT licensed.',
+  status: 'Release v0.3.0: thirteen modules, tested with conda/mamba.',
   repoUrl: 'https://github.com/biodatum/nf-modules',
   principles: [
     { title: 'Conda first', text: 'Each module carries its own environment file with exact versions. A container line is added only where a public image exists.' },
-    { title: 'nf-core layout', text: 'One tool per module, following the nf-core module structure, designed to be installable with the nf-core tools.' },
+    { title: 'nf-core layout', text: 'One step per module, following the nf-core module structure, designed to be installable with the nf-core tools.' },
     { title: 'Fail loudly', text: 'Output checks and no hidden errors: a step that fails should stop the run.' },
-    { title: 'Public test data', text: 'Modules are tested with public data only. If a module already exists in nf-core, use that one.' },
+    { title: 'Public test data', text: 'Modules are tested with public or synthetic data only. If a module already exists in nf-core, use that one.' },
   ],
   // licence = licence of the wrapped tool; each tool keeps its own.
   modules: [
@@ -268,5 +268,9 @@ export const bricks = {
     { name: 'samtools/bamtocram', text: 'BAM to CRAM conversion.', licence: 'MIT' },
     { name: 'samtools/cramtobam', text: 'CRAM to BAM conversion.', licence: 'MIT' },
     { name: 'samtools/fetchcramregion', text: 'Fetch regions from a CRAM file.', licence: 'MIT' },
+    { name: 'variants/resolvesites', text: 'Positions and alleles of a list of rsIDs, from a local dbSNP file.', licence: 'GPL-3.0-or-later' },
+    { name: 'variants/genotypegvcf', text: 'Genotypes of listed sites from a GVCF.', licence: 'MIT' },
+    { name: 'variants/countlong', text: 'Allele counts at listed sites in long-read alignments.', licence: 'MIT' },
+    { name: 'variants/haplotypes', text: 'Haplotypes of grouped sites, from reads that span them.', licence: 'MIT' },
   ],
 }
