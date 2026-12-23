@@ -239,8 +239,6 @@ export const work = [
 // Biodatum Pipeline Builder, a separate site (github.com/biodatum/biodatum-pipeline-builder).
 export const builder = {
   url: 'https://builder.biodatum.io/',
-  label: 'Open the Pipeline Builder',
-  note: 'Compose a Nextflow pipeline from nf-core modules and some of these bricks in your browser. In active development.',
 }
 
 // Biodatum Bricks page (/bricks/). Keep the status and module list in step with github.com/biodatum/nf-modules.
@@ -249,8 +247,16 @@ export const bricks = {
   eyebrow: 'Open-source Nextflow modules',
   title: 'Biodatum Bricks',
   text: 'Nextflow DSL2 modules for genomics tools that nf-core/modules does not cover, and single-step scripts of our own. MIT licensed.',
-  release: 'v0.3.0',
-  status: 'Release v0.3.0: thirteen modules, tested with conda/mamba.',
+  // keep in step with the tag in nf-modules; the badges come from src/bricks-status.json, a copy of its test-status.json
+  release: 'v0.4.0',
+  status: 'Release v0.4.0: thirteen modules. Each shows what has been tested.',
+  checks: [
+    { key: 'lint', label: 'Lint', text: 'passes nf-core modules lint' },
+    { key: 'conda', label: 'Conda', text: 'its tests pass with conda/mamba' },
+    { key: 'docker', label: 'Docker', text: 'its tests pass in the Docker image' },
+    { key: 'known_answer', label: 'Known answer', text: 'a test compares the result with a value known beforehand' },
+  ],
+  checksNote: 'Grey means not tested, not that it fails. Singularity images are declared but not tested for any module. “From tested pipelines” marks modules written from the Pipeline Builder’s tool definitions.',
   repoUrl: 'https://github.com/biodatum/nf-modules',
   principles: [
     { title: 'Conda first', text: 'Each module carries its own environment file with exact versions. A container line is added only where a public image exists.' },

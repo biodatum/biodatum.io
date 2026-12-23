@@ -1,8 +1,38 @@
-import { ExternalLink, ToyBrick, Workflow } from 'lucide-react'
-import { bricks, builder } from '../content'
+import { ExternalLink, ToyBrick } from 'lucide-react'
+import { bricks } from '../content'
+import status from '../bricks-status.json'
 import { BrickDna } from './icons'
 import { Section } from './Sections'
 import { bookingLink, bookingProps } from './mail'
+
+const STYLE = {
+  pass: 'border-accent bg-accent text-white',
+  fail: 'border-red-700 text-red-700',
+  none: 'border-dashed border-line text-muted',
+}
+
+/** What was checked for one module, as recorded by the last run of the checks. */
+function Badges({ name }) {
+  const tested = status.modules[name] ?? {}
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label={`Tests of ${name}`}>
+      {bricks.checks.map((c) => {
+        const result = tested[c.key] ?? 'none'
+        const word = { pass: 'passed', fail: 'failed', none: 'not tested' }[result]
+        return (
+          <li key={c.key} title={`${c.label}: ${word}`} className={`rounded-full border px-2 py-0.5 text-xs font-medium ${STYLE[result]}`}>
+            {result === 'pass' ? '✓ ' : result === 'fail' ? '✗ ' : ''}
+            {c.label}
+            <span className="sr-only">: {word}</span>
+          </li>
+        )
+      })}
+      {tested.from_pipeline && (
+        <li className="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">From tested pipelines</li>
+      )}
+    </ul>
+  )
+}
 
 export default function Bricks() {
   return (
@@ -24,12 +54,7 @@ export default function Bricks() {
                 View on GitHub <ExternalLink size={16} aria-hidden="true" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <a href={builder.url} className="inline-flex items-center gap-2 rounded-md border border-glow/40 px-5 py-3 font-semibold text-glow transition hover:border-white hover:text-white">
-                <Workflow size={18} aria-hidden="true" />
-                {builder.label}
-              </a>
             </div>
-            <p className="mt-3 max-w-2xl text-sm text-white/60">{builder.note}</p>
           </div>
           <BrickDna className="size-32 shrink-0 self-center text-glow sm:size-44 lg:size-56" strokeWidth={0.9} aria-hidden="true" />
         </div>
@@ -53,6 +78,17 @@ export default function Bricks() {
         title={`In release ${bricks.release}.`}
         intro="Each wrapped tool keeps its own licence, shown next to the module. The biodatum badge marks modules that run our own code."
       >
+        <dl className="mb-8 grid gap-x-8 gap-y-2 text-sm text-muted sm:grid-cols-2">
+          {bricks.checks.map((c) => (
+            <div key={c.key} className="flex gap-2">
+              <dt className="font-semibold text-ink">{c.label}:</dt>
+              <dd>{c.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mb-8 text-sm text-muted">
+          {bricks.checksNote} Last run: {status.date}.
+        </p>
         <ul className="divide-y divide-line border-y border-line">
           {bricks.modules.map((m) => (
             <li key={m.name}>
@@ -72,6 +108,9 @@ export default function Bricks() {
                 <span className="grow text-muted">{m.text}</span>
                 <span className="shrink-0 text-sm text-accent">Tool licence: {m.licence}</span>
               </a>
+              <div className="pb-4 sm:pl-8">
+                <Badges name={m.name} />
+              </div>
             </li>
           ))}
         </ul>
