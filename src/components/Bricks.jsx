@@ -12,7 +12,7 @@ const STYLE = {
 }
 
 /** What was checked for one module, as recorded by the last run of the checks. */
-function Badges({ name }) {
+function Badges({ name, ours }) {
   const tested = status.modules[name] ?? {}
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label={`Tests of ${name}`}>
@@ -30,6 +30,8 @@ function Badges({ name }) {
       {tested.from_pipeline && (
         <li className="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">From tested pipelines</li>
       )}
+      {/* not a test result: the module runs our own code */}
+      {ours && <li className="rounded-full border border-[#b45309] bg-[#b45309] px-2 py-0.5 text-xs font-medium text-white">biodatum</li>}
     </ul>
   )
 }
@@ -101,15 +103,12 @@ export default function Bricks() {
                 <span className="flex shrink-0 items-center gap-3 sm:w-72">
                   <ToyBrick size={20} className="shrink-0 text-accent" aria-hidden="true" />
                   <code className="break-all font-semibold group-hover:text-accent group-hover:underline">{m.name}</code>
-                  {m.ours && (
-                    <span className="rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent">biodatum</span>
-                  )}
                 </span>
                 <span className="grow text-muted">{m.text}</span>
                 <span className="shrink-0 text-sm text-accent">Tool licence: {m.licence}</span>
               </a>
               <div className="pb-4 sm:pl-8">
-                <Badges name={m.name} />
+                <Badges name={m.name} ours={m.ours} />
               </div>
             </li>
           ))}
