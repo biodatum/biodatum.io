@@ -241,6 +241,11 @@ export const builder = {
   url: 'https://builder.biodatum.io/',
 }
 
+// Biodatum SangerWeb, a separate site (github.com/biodatum/SangerWeb).
+export const sangerweb = {
+  url: 'https://sanger.biodatum.io/',
+}
+
 // Biodatum Bricks page (/bricks/). Keep the status and module list in step with github.com/biodatum/nf-modules.
 export const bricks = {
   name: 'Biodatum Bricks',

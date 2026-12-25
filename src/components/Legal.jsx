@@ -79,6 +79,12 @@ export function Privacy() {
         display settings in your browser’s local storage so that they are still there when you return. They are not sent to us. You can
         delete them by clearing the site data in your browser.
       </p>
+      <h2 className="pt-4 text-xl font-semibold text-ink">SangerWeb</h2>
+      <p>
+        SangerWeb at sanger.biodatum.io is also hosted on GitHub Pages and runs in your browser. The files you open are processed there
+        and are not sent to us. It saves your primer list, colour theme and trim setting in your browser’s local storage. You can delete
+        them by clearing the site data in your browser.
+      </p>
       <h2 className="pt-4 text-xl font-semibold text-ink">Contact</h2>
       <p>
         If you email us, we process your message and address to answer your request (Art. 6(1)(b) and (f) GDPR) and delete it once the
